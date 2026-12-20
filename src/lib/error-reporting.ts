@@ -1,0 +1,17 @@
+/**
+ * Hook for reporting runtime errors caught by React error boundaries.
+ * Currently logs to the console; plug in your own service (Sentry, etc.) here.
+ */
+export function reportError(error: unknown, context: Record<string, unknown> = {}) {
+  if (typeof window === "undefined") return;
+  const message =
+    error instanceof Response
+      ? `Response ${error.status}${error.url ? ` at ${error.url}` : ""}`
+      : error instanceof Error
+        ? error.message
+        : String(error);
+  console.error("[error-boundary]", message, {
+    route: window.location.pathname,
+    ...context,
+  });
+}
