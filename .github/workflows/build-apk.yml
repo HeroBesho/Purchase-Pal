@@ -23,7 +23,7 @@ jobs:
         run: npm run build:app
       - name: Build debug APK
         working-directory: android
-        run: ./gradlew assembleDebug
+       run: chmod +x gradlew && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: Purchase-Pal-apk
